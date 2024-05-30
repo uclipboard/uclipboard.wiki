@@ -1,4 +1,4 @@
-This is the best practice (in my opinion).
+This is the uclipboard best practice (in my opinion).
 
 instant mode(soft link)
 

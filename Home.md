@@ -7,10 +7,10 @@ Welcome to the uclipboard wiki!
 - [x] web UI
 - [ ] Mac OS X
 
-See [platform page](TODO).
+See [platform page](Platform).
 
 ## Install and Start
-See [Install page](TODO).
+See [Install page](Install).
 
 ## Features 
 In addition to synchronization, uclipboard supports *instant mode/operation*. You can access uclipboard data at once in terminal. 
@@ -24,7 +24,7 @@ In addition to synchronization, uclipboard supports *instant mode/operation*. Yo
 
 
 ## Best Practice
-See [Practice page](TODO).
+See [Practice page](Config).
 
 
 ## Notice

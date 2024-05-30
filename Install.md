@@ -26,4 +26,4 @@ adapter = "wl" #necessary, wl/xc/wc wl: wl-clipboard, xc: xclip, wc: win-clip
 ```
 5. Run `client mode` on your laptop or PC by execute `./uclipboard --mode client`
 
-In default, uclipboard will read the config file in the directory uclipboard is in. If you want to custom the config file path or make any other modify. See [Config page](TODO).
+In default, uclipboard will read the config file in the directory uclipboard is in. If you want to custom the config file path or make any other modify. See [Config page](Config).
