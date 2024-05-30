@@ -1,0 +1,29 @@
+## How to Start
+### Server Installation
+**You can deploy server mode uclipboard by docker, see [Docker page]().**
+1. Download this program for your platform(isa and os) from [releases page](https://github.com/uclipboard/uclipboard/releases).
+2. Write the minimum server config file `conf.toml` in the program directory.
+```toml
+token = ""  #necessary, modify it for the security!
+```
+
+3. Run `server mode` on your server by execute `./uclipboard --mode client`.
+
+### Client Installation
+1. Specify and install the clipboard adapter.(See [Platform page]() for details.)
+    - Windows: [win-clip](https://github.com/uclipboard/win-clip) (please add it's directory to PATH for executing it anywhere.)
+    - Wayland Display Protocol: install `wl-clipboard` by package manager 
+    - X Display Protocol: install `xclip` by package manager
+2. Download this program for your platform(isa and os) from [releases page](https://github.com/uclipboard/uclipboard/releases).
+4. Write the minimum client config file `conf.toml` in the program directory.
+```toml
+token = "" #necessary, modify it for the security!
+[client]
+server_url = "http://example:4533/" #necessary for clipent
+adapter = "wl" #necessary, wl/xc/wc wl: wl-clipboard, xc: xclip, wc: win-clip
+# X_selection = "clipboard" # select the clipboard which you want to copy/paste in xc mode
+# check out `conf.full.toml` for more infomation
+```
+5. Run `client mode` on your laptop or PC by execute `./uclipboard --mode client`
+
+In default, uclipboard will read the config file in the directory uclipboard is in. If you want to custom the config file path or make any other modify. See [Config page](TODO).
