@@ -34,7 +34,7 @@ In addition to synchronization, uclipboard supports *instant mode/operation*. Yo
 - [x] long interval when network connection is down and recover the interval after connection recovered
 - [x] upload docker container.
 - [x] custom file expire time
-- [ ] Save binary file with @id in clipboard table
+- [x] Save binary file with @id in clipboard table
+- [x] more strict level debug log and hint
 - [ ] history page
-- [ ] more strict level debug log and hint
 - [ ] unit test
