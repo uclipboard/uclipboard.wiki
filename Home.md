@@ -1,31 +1,19 @@
 Welcome to the uclipboard wiki!
 
-## Supported Platforms
+## Synchronize-supported Platforms
 - [x] Windows
 - [x] X Display Protocol
 - [x] Wayland Display Protocol
 - [x] web UI
 - [ ] Mac OS X
 
-See [platform page](Platform).
+See [Platform page](Platform).
 
 ## Install and Start
 See [Install page](Install).
 
-## Features 
-In addition to synchronization, uclipboard supports *instant mode/operation*. You can access uclipboard data at once in terminal. 
-- pull the latest clipboard msg: `./uclipboard --pull`
-- push clipboard msg to all devices: `./uclipboard --msg "hello world"`
-- push clipboard msg by reading from stdin: `echo hello world|./uclipboard`
-- upload file: `./uclipboard --upload /path/to/file`
-- download file: `./uclipboard --download [file name]`
-- download latest file: `./uclipboard --latest `
-- download file by id: `./uclipboard --download @[id]`
-
-
-## Best Practice
-See [Practice page](Config).
-
+## Instant Mode
+In addition to synchronization, uclipboard supports *instant mode/operation*. You can access uclipboard data at once in terminal. See [Best practice page](Practice)
 
 ## Notice
 - In instant mode, you are not allowed to push clipboard cotent with "" (specify `-m ""` argument but in fact it is *empty* string)
@@ -45,6 +33,8 @@ See [Practice page](Config).
 - [x] add version
 - [x] long interval when network connection is down and recover the interval after connection recovered
 - [x] upload docker container.
-- [ ] more strict level debug log and hint
+- [x] custom file expire time
+- [ ] Save binary file with @id in clipboard table
 - [ ] history page
+- [ ] more strict level debug log and hint
 - [ ] unit test
