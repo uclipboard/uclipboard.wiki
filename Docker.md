@@ -1,4 +1,4 @@
-This page explains how to run a uclipboard server container on docker.
+This page explains how to run an uclipboard server container on docker.
 
 ## Docker
 1. Pull uclipboard container
