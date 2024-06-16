@@ -14,7 +14,7 @@ Uclipboard manages the system clipboard by [wl-clipboard](https://github.com/bug
 Uclipboard manages the system clipboard by [xclip](https://github.com/astrand/xclip) on X Display Protocol. You can directly install it by your system package manager as before.
 
 ### Mac OS X
-*TODO*
+**TODO**
 
 ### WebUI
 There is a simple webui packed into uclipboard program.(Thanks to golang `embed` feature!) In any other not directly supported platform, you can access the uclipboard service by Web `http://example.com:4533/`.

@@ -17,7 +17,7 @@ In addition to synchronization, uclipboard supports *instant mode/operation*. Yo
 
 ## Notice
 - Do not share the file url, because the only authentication method is `token` query.
-- In instant mode, you are not allowed to push clipboard cotent with "" (specify `-m ""` argument but in fact it is *empty* string)
+- In instant mode, you are not allowed to push clipboard cotent with "" (in fact, specify `-m ""` argument means *empty* string)
 - uclipboard only supports TEXT copy/paste,**DO NOT** print any binary file to the stdin of uclipboard. it is undefined behavior. But uclipboard supports upload binary file.  
 - There is only `\n` in our db as newline rather than `\r\n`. So win-clip adapter will automaticlly switch them on Windows
 - When the client timeout config is set to non-0 value and the laptop is woken up from sleep, even if the network is connected and accessible with low latency, it may still print timeout-like messages. Therefore, it is recommended to set the timeout to 0 to wait for the connection.
@@ -49,11 +49,11 @@ In addition to synchronization, uclipboard supports *instant mode/operation*. Yo
 - [x] max record support
 - [ ] file metadata fetch api
 - [x] Add watch mode to win-clip sub-project
-    - [ ] get ready for v1.0.0 WS connect
+    - [ ] get ready for v1.0.0 watching mode
     - [ ] xclip doesn't support, rollback to polling
-- [ ] file\_upload minio support
+- [ ] file upload minio support
 - [ ] share file API or better access control?
 - [ ] search text?
 - [ ] unit test
 
-- [ ] v2.0.0 copy/paste picture
+- [ ] v2.0.0 copy/paste pictures support

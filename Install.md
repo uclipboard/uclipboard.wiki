@@ -23,15 +23,18 @@ token = ""  #necessary, modify it for the security!
 4. Write the minimum client config file `conf.toml` in the program directory.
 ```toml
 token = "" #necessary, modify it for the security!
-[client]
-server_url = "http://example:4533/" #necessary for clipent
-adapter = "wl" #necessary, wl/xc/wc wl: wl-clipboard, xc: xclip, wc: win-clip
+[client.connect]
+url = "http://example:4533/" #necessary
+type = "polling" #todo, specify connect mode in the fulture
+
+[client.adapter]
+type = "wl" #necessary, specify the adapter method, e.g. "xc" for xclip, "pb" for pbcopy/pbpaste
 # X_selection = "clipboard" # select the clipboard which you want to copy/paste in xc mode
 # check out `conf.full.toml` for more infomation
 ```
 5. Run `client mode` on your laptop or PC by execute `./uclipboard --mode client`
 
-In default, uclipboard will read the config file in the directory uclipboard is in. If you want to custom the config file path or make any other modify. See [Config page](Config).
+In default, uclipboard will read the config file in the directory where uclipboard is in. If you want to custom the config file path or make any other modify. See [Config page](Config).
 
 ## Best Practice
 See [Best practice page](Practice).

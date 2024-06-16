@@ -8,10 +8,12 @@ docker pull djh233/uclipboard:latest
 2. Enter a directory to save uclipboard data
 3. Create `uclipboard` directory.
 4. Add the config file:`conf.toml` in `uclipboard`
-```
-token = "" # your token, the client token should be same as server token
-[server]
-db_path = "/data/uclipboard.db" # persistence 
+```toml
+token = "" #necessary
+
+[server.store]
+db_path = "/data/uclipboard.db"
+tmp_path = "/data/tmp"
 ```
 5. Start uclipboard server
 ```bash

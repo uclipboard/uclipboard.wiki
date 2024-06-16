@@ -39,11 +39,12 @@ This page explains the options in arguments and config file.
 - pull
     - Instant mode
     - pull clipboard text from uclipboard server.
-- test c
+- test
     - componments test flag
-    - [ct] 
+    - [ctf] 
         - `c`: allow all cors request. 
         - `t`: disable token check 
+        - `f`: disable frontend
     - multi-char is allowed. e.g. -test ct
 - upload string
     - Instant mode
