@@ -23,6 +23,7 @@ In addition to synchronization, uclipboard supports *instant mode/operation*. Yo
 - When the client timeout config is set to non-0 value and the laptop is woken up from sleep, even if the network is connected and accessible with low latency, it may still print timeout-like messages. Therefore, it is recommended to set the timeout to 0 to wait for the connection.
 - When screen is locking, xclip still has the ability to read clipboard.
 - When screen is locking, the clipboard would be cleared in gnome rather than inaccessible in KDE.
+- Pushing too large clipboard data is not recommend, instead, please upload a big text file.
 
 
 ## TODOLIST
@@ -42,6 +43,17 @@ In addition to synchronization, uclipboard supports *instant mode/operation*. Yo
 - [x] more strict level debug log and hint
 - [x] test in locked scrren and wake situcation
 - [x] history page
-- [ ] watching build
-- [ ] search?
+- [x] watching frontend and backend update && auto build
+- [x] maxmium clipboard message limit and truncation
+- [x] whitespace copy test
+- [x] max record support
+- [ ] file metadata fetch api
+- [x] Add watch mode to win-clip sub-project
+    - [ ] get ready for v1.0.0 WS connect
+    - [ ] xclip doesn't support, rollback to polling
+- [ ] file\_upload minio support
+- [ ] share file API or better access control?
+- [ ] search text?
 - [ ] unit test
+
+- [ ] v2.0.0 copy/paste picture
