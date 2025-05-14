@@ -1,40 +1,50 @@
-## How to Start
-### Server Installation
-**You can deploy server mode uclipboard by docker, see [Docker page](Docker).**
+# Getting Started
 
-1. Download this program for your platform(e.g. `linux-amd64`) from [releases page](https://github.com/uclipboard/uclipboard/releases).
-2. Write the minimum server config file `conf.toml` in the program directory.
+## Server Installation
 
-```toml
-token = ""  #necessary, modify it for the security!
-```
+**You can deploy uclipboard in server mode using Docker. See the [Docker page](Docker) for details.**
 
-3. Run `server mode` on your server by execute `./uclipboard --mode client`.
+1. Download the appropriate version for your platform (e.g., `linux-amd64`) from the [releases page](https://github.com/uclipboard/uclipboard/releases).
+    **Currently, due to CGO requirements, only the `linux-amd64` version on the releases page supports server mode.**
 
-### Client Installation
-1. Specify and install the clipboard adapter.(See [Platform page](Platform) for details.)
-    - Windows: [win-clip](https://github.com/uclipboard/win-clip) (please add it's directory to PATH for executing it anywhere.)
-    - Wayland Display Protocol: install `wl-clipboard` by package manager 
-    - X Display Protocol: install `xclip` by package manager
-2. Download this program for your platform(e.g. `windows-amd64`) from [releases page](https://github.com/uclipboard/uclipboard/releases).
+2. Create a minimal server configuration file named `conf.toml` in the program directory:
 
-**Uclipboard is detected as a virus by Windows defender.Please add it to Windows defender whitelist. I'm so sad... :-( **
+     ```toml
+     token = ""  # Required. Change this for security!
+     ```
 
-4. Write the minimum client config file `conf.toml` in the program directory.
-```toml
-token = "" #necessary, modify it for the security!
-[client.connect]
-url = "http://example:4533/" #necessary
-type = "polling" #todo, specify connect mode in the fulture
+3. Start the server mode by running: `./uclipboard --mode server`
 
-[client.adapter]
-type = "wl" #necessary, specify the adapter method, e.g. "xc" for xclip, "pb" for pbcopy/pbpaste
-# X_selection = "clipboard" # select the clipboard which you want to copy/paste in xc mode
-# check out `conf.full.toml` for more infomation
-```
-5. Run `client mode` on your laptop or PC by execute `./uclipboard --mode client`
+## Client Installation
 
-In default, uclipboard will read the config file in the directory where uclipboard is in. If you want to custom the config file path or make any other modify. See [Config page](Config).
+1. Download the appropriate version for your platform (e.g., `windows-amd64`) from the [releases page](https://github.com/uclipboard/uclipboard/releases).
+    **Note: uclipboard may be flagged as a virus by Windows Defender. Please add it to the Defender whitelist.**
 
-## Best Practice
-See [Best practice page](Practice).
+2. Install the required clipboard adapter (see the [Platform page](Platform) for details):
+     - Windows: [win-clip](https://github.com/uclipboard/win-clip)
+     - Wayland: Install `wl-clipboard` via your package manager
+     - X11: Install `xclip` via your package manager
+     - macOS: [pbman](https://github.com/uclipboard/pbman)
+
+     You can place the adapter executable in the same directory as uclipboard for convenience. The uclipboard support execute adapter from it's directory.
+
+3. Create a minimal client configuration file named `conf.toml` in the program directory:
+
+     ```toml
+     token = "" # Required. Change this for security!
+     [client.connect]
+     url = "http://example:4533/" # Required
+     type = "persist" # Connection mode: "polling" or "persist". Only X11/xclip does not support "persist".
+
+     [client.adapter]
+     type = "wl" # Required. Adapter type: "xc" for xclip, "wc" for win-clip, "wl" for wl-clipboard, "pbm" for macOS pbman.
+     # X_selection = "clipboard" # Clipboard selection for "xc" adapter.
+     ```
+
+    See `conf.full.toml` for more information.
+
+4. Start the client mode on your laptop or PC by running: `uclipboard --mode client`
+
+    By default, uclipboard loads the configuration file from its current directory. To use a custom configuration file or view additional options, run `uclipboard --help`.
+
+5. Refer to the [Practice page](Practice) for best practices, such as configuring auto-start on Windows.

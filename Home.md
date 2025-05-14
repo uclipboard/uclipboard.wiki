@@ -1,59 +1,33 @@
+# uclipboard Wiki
+
 Welcome to the uclipboard wiki!
 
-## Synchronize-supported Platforms
-- [x] Windows
-- [x] X Display Protocol
+## Supported Platforms
+
+- [x] Windows 10 (requires Go 1.20+)
+- [x] X11 Display Protocol (**no watch mode**)
 - [x] Wayland Display Protocol
-- [x] web UI
-- [ ] Mac OS X
+- [x] Web UI
+- [x] macOS
 
-See [Platform page](Platform).
+See the [Platform page](Platform) for more details.
 
-## Install and Start
-See [Install page](Install).
+## Installation and Getting Started
+
+Refer to the [Install page](Install) for setup instructions.
 
 ## Instant Mode
-In addition to synchronization, uclipboard supports *instant mode/operation*. You can access uclipboard data at once in terminal. See [Best practice page](Practice)
 
-## Notice
-- Do not share the file url, because the only authentication method is `token` query.
-- In instant mode, you are not allowed to push clipboard cotent with "" (in fact, specify `-m ""` argument means *empty* string)
-- uclipboard only supports TEXT copy/paste,**DO NOT** print any binary file to the stdin of uclipboard. it is undefined behavior. But uclipboard supports upload binary file.  
-- There is only `\n` in our db as newline rather than `\r\n`. So win-clip adapter will automaticlly switch them on Windows
-- When the client timeout config is set to non-0 value and the laptop is woken up from sleep, even if the network is connected and accessible with low latency, it may still print timeout-like messages. Therefore, it is recommended to set the timeout to 0 to wait for the connection.
-- When screen is locking, xclip still has the ability to read clipboard.
-- When screen is locking, the clipboard would be cleared in gnome rather than inaccessible in KDE.
-- Pushing too large clipboard data is not recommend, instead, please upload a big text file.
+In addition to synchronization, uclipboard offers *instant mode*, allowing direct access to unified clipboard data in the terminal. For details, see the [Best Practice page](Practice).
 
+## Notices
 
-## TODOLIST
-- [x] Hostname source support
-- [x] better error and trace message 
-- [x] better status code /better client msg 
-- [x] not full cover test of file upload on X11 and Windows 
-- [x] test initial situation of DB 
-- [x] Authentication
-- [x] project icon (Thanks to GitHub `identicon`)
-- [x] web integration development && better gmake build
-- [x] add version
-- [x] long interval when network connection is down and recover the interval after connection recovered
-- [x] upload docker container.
-- [x] custom file expire time
-- [x] Save binary file with @id in clipboard table
-- [x] more strict level debug log and hint
-- [x] test in locked scrren and wake situcation
-- [x] history page
-- [x] watching frontend and backend update && auto build
-- [x] maxmium clipboard message limit and truncation
-- [x] whitespace copy test
-- [x] max record support
-- [ ] file metadata fetch api
-- [x] Add watch mode to win-clip sub-project
-    - [ ] get ready for v1.0.0 watching mode
-    - [ ] xclip doesn't support, rollback to polling
-- [ ] file upload minio support
-- [ ] share file API or better access control?
-- [ ] search text?
-- [ ] unit test
-
-- [ ] v2.0.0 copy/paste pictures support
+- Do not share the file URL, as authentication relies solely on the `token` query parameter.
+- In instant mode, you cannot push clipboard content as an empty string (`""`). Using `-m ""` specifies an *empty* string.
+- uclipboard supports only TEXT copy/paste. **DO NOT** send binary files to uclipboard's stdin—this is undefined behavior. However, uploading binary files is supported.
+- Only `\n` is used as a newline in the database, not `\r\n`. The [win-clip](https://github.com/uclipboard/win-clip) adapter automatically converts newlines on Windows.
+- In polling mode, if the client timeout is set to a non-zero value and the laptop wakes from sleep, you may see timeout messages even if the network is connected and responsive. Setting the timeout to 0 is recommended to wait for the connection.
+- When the screen is locked, `xclip` can still read the clipboard.
+- When the screen is locked, the clipboard is cleared in GNOME but remains accessible in KDE.
+- Pushing very large clipboard data is not recommended. Please upload large text files instead.
+- The xclip adapter does not support `persist` mode.
