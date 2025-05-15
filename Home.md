@@ -4,8 +4,8 @@ Welcome to the uclipboard wiki!
 
 ## Supported Platforms
 
-- [x] Windows 10 (requires Go 1.20+)
-- [x] X11 Display Protocol (**no watch mode**)
+- [x] Windows 10
+- [x] X11 Display Protocol*
 - [x] Wayland Display Protocol
 - [x] Web UI
 - [x] macOS
@@ -30,4 +30,3 @@ In addition to synchronization, uclipboard offers *instant mode*, allowing direc
 - When the screen is locked, `xclip` can still read the clipboard.
 - When the screen is locked, the clipboard is cleared in GNOME but remains accessible in KDE.
 - Pushing very large clipboard data is not recommended. Please upload large text files instead.
-- The xclip adapter does not support `persist` mode.
