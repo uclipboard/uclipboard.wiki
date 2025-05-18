@@ -30,3 +30,4 @@ In addition to synchronization, uclipboard offers *instant mode*, allowing direc
 - When the screen is locked, `xclip` can still read the clipboard.
 - When the screen is locked, the clipboard is cleared in GNOME but remains accessible in KDE.
 - Pushing very large clipboard data is not recommended. Please upload large text files instead.
+- On Linux/KDE, if you enable uclipboard autostart, it may immediately push the latest clipboard content to the server. This is likely because the KDE Klipper clipboard manager starts after uclipboard and updates the system clipboard. To avoid this, it is recommended to add a short delay (e.g., `sleep` for a few seconds) before starting uclipboard, ensuring Klipper has initialized first.
